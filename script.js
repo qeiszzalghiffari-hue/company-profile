@@ -1,6 +1,7 @@
 
-const SUPABASE_URL = "ISI_PROJECT_URL";
-const SUPABASE_KEY = "ISI_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://jcllrlibyzsajldeqfvs.supabase.co";
+
+const SUPABASE_KEY = "https://jcllrlibyzsajldeqfvs.supabase.co";
 
 const form = document.getElementById("contactForm");
 const statusText = document.getElementById("status");
