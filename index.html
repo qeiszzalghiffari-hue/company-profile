@@ -1,81 +1,798 @@
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TechNova | IT Company</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova - Company Profile</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #172554;
+  background: #f7f9ff;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 90%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+header {
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 15px #0000000d;
+}
+
+.navbar {
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  color: #1554b8;
+}
+
+.logo span {
+  color: #20a4f3;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: #1688e8;
+}
+
+.menu-btn {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 28px;
+  color: #1554b8;
+}
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: white;
+  background: linear-gradient(120deg,#1647a5,#168de5);
+  padding: 90px 20px;
+}
+
+.hero-content {
+  max-width: 850px;
+  margin: auto;
+}
+
+.hero h1 {
+  font-size: clamp(35px,6vw,58px);
+  line-height: 1.25;
+  margin-bottom: 22px;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 30px;
+  border-radius: 9px;
+  font-weight: 700;
+  transition: .3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-white {
+  background: white;
+  color: #1554b8;
+}
+
+.btn-blue {
+  background: #1554b8;
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px #0002;
+}
+
+section {
+  padding: 85px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title h2 {
+  font-size: 34px;
+  color: #1554b8;
+  margin-bottom: 12px;
+}
+
+.section-title p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.about-image {
+  width: 100%;
+  min-height: 300px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.about-text h3 {
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.about-text p {
+  line-height: 1.9;
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.services {
+  background: #edf4ff;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  padding: 30px 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px #174a8b0b;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 30px #174a8b18;
+}
+
+.service-icon {
+  font-size: 38px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  color: #1554b8;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.portfolio-card {
+  overflow: hidden;
+  padding: 0;
+}
+
+.portfolio-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.portfolio-info {
+  padding: 22px;
+}
+
+.why {
+  background: linear-gradient(120deg,#1647a5,#168de5);
+  color: white;
+  text-align: center;
+}
+
+.why .section-title h2,
+.why .section-title p {
+  color: white;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+}
+
+.stat h3 {
+  font-size: 38px;
+}
+
+.stat p {
+  opacity: .9;
+}
+
+.team-card {
+  text-align: center;
+}
+
+.team-card img {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 18px;
+}
+
+.team-card p {
+  color: #64748b;
+}
+
+.testimonial {
+  background: #edf4ff;
+}
+
+.quote {
+  font-size: 15px;
+  font-style: italic;
+  margin-bottom: 18px;
+}
+
+.contact {
+  background: white;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 45px;
+}
+
+.contact-info p {
+  margin: 18px 0;
+  color: #64748b;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dbe4f0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #1688e8;
+}
+
+.contact-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+#formStatus {
+  font-size: 13px;
+  color: #1554b8;
+}
+
+footer {
+  background: #102347;
+  color: white;
+  padding: 45px 0 20px;
+  text-align: center;
+}
+
+footer p {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin-top: 12px;
+}
+
+.footer-links {
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  font-size: 13px;
+}
+
+@media(max-width:850px) {
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 25px;
+    flex-direction: column;
+    box-shadow: 0 8px 15px #0001;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .about-content,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:550px) {
+  section {
+    padding: 65px 0;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 500px;
+  }
+
+  .section-title h2 {
+    font-size: 28px;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+}
+</style>
 </head>
+
 <body>
 
 <header>
-  <nav class="navbar">
-    <h2>TechNova<span>.</span></h2>
-    <div class="menu">
+  <div class="container navbar">
+    <a href="#home" class="logo">TechNova<span>.</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Technology For Your Future</h1>
+    <p>
+      We provide innovative technology solutions
+      to help your business grow and succeed
+      in the digital era.
+    </p>
+    <a href="#services" class="btn btn-white">
+      Explore Our Services →
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-title">
+      <h2>About Us</h2>
+      <p>Get to know more about TechNova</p>
+    </div>
+
+    <div class="about-content">
+      <img class="about-image"
+      src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900"
+      alt="TechNova Office">
+
+      <div class="about-text">
+        <h3>We Build Digital Innovation</h3>
+        <p>
+          TechNova is a technology company focused
+          on creating modern digital solutions,
+          websites and software for businesses.
+        </p>
+        <p>
+          Our mission is to help companies improve
+          productivity, efficiency and business
+          growth through innovative technology.
+        </p>
+        <a href="#contact" class="btn btn-blue">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Services</h2>
+      <p>Technology solutions for your business</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="service-icon">🌐</div>
+        <h3>Web Development</h3>
+        <p>Building responsive and professional websites for businesses.</p>
+      </div>
+
+      <div class="card">
+        <div class="service-icon">💻</div>
+        <h3>Software Development</h3>
+        <p>Creating custom software to improve business operations.</p>
+      </div>
+
+      <div class="card">
+        <div class="service-icon">📱</div>
+        <h3>Mobile Applications</h3>
+        <p>Developing modern mobile applications for your needs.</p>
+      </div>
+
+      <div class="card">
+        <div class="service-icon">☁️</div>
+        <h3>Cloud Solutions</h3>
+        <p>Helping businesses manage data with cloud technology.</p>
+      </div>
+
+      <div class="card">
+        <div class="service-icon">🔒</div>
+        <h3>Cyber Security</h3>
+        <p>Improving digital security and protecting important data.</p>
+      </div>
+
+      <div class="card">
+        <div class="service-icon">🛠️</div>
+        <h3>IT Support</h3>
+        <p>Providing technical assistance and IT infrastructure support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Portfolio</h2>
+      <p>Some examples of our digital projects</p>
+    </div>
+
+    <div class="cards">
+      <div class="card portfolio-card">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800" alt="Business Website">
+        <div class="portfolio-info">
+          <h3>Business Website</h3>
+          <p>Modern company profile website.</p>
+        </div>
+      </div>
+
+      <div class="card portfolio-card">
+        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800" alt="Mobile App">
+        <div class="portfolio-info">
+          <h3>Mobile Application</h3>
+          <p>Smart digital application concept.</p>
+        </div>
+      </div>
+
+      <div class="card portfolio-card">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800" alt="Dashboard">
+        <div class="portfolio-info">
+          <h3>Data Dashboard</h3>
+          <p>Business analytics dashboard concept.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why">
+  <div class="container">
+    <div class="section-title">
+      <h2>Why Choose Us?</h2>
+      <p>We deliver technology with quality and innovation.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <h3>50+</h3>
+        <p>Projects</p>
+      </div>
+      <div class="stat">
+        <h3>30+</h3>
+        <p>Clients</p>
+      </div>
+      <div class="stat">
+        <h3>10+</h3>
+        <p>Experts</p>
+      </div>
+      <div class="stat">
+        <h3>5+</h3>
+        <p>Years Experience</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Team</h2>
+      <p>Meet the people behind TechNova</p>
+    </div>
+
+    <div class="cards">
+      <div class="card team-card">
+        <img src="https://i.pravatar.cc/200?img=12" alt="Team member">
+        <h3>John Smith</h3>
+        <p>Chief Executive Officer</p>
+      </div>
+
+      <div class="card team-card">
+        <img src="https://i.pravatar.cc/200?img=11" alt="Team member">
+        <h3>David Wilson</h3>
+        <p>Lead Developer</p>
+      </div>
+
+      <div class="card team-card">
+        <img src="https://i.pravatar.cc/200?img=47" alt="Team member">
+        <h3>Sarah Johnson</h3>
+        <p>UI/UX Designer</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="container">
+    <div class="section-title">
+      <h2>Testimonials</h2>
+      <p>What people say about our services</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <p class="quote">
+          "TechNova helped us create a modern website
+          for our business. The result looks professional."
+        </p>
+        <h3>Alex Morgan</h3>
+        <p>Business Owner</p>
+      </div>
+
+      <div class="card">
+        <p class="quote">
+          "Their team provided excellent technology
+          solutions and great support."
+        </p>
+        <h3>Michael Brown</h3>
+        <p>Entrepreneur</p>
+      </div>
+
+      <div class="card">
+        <p class="quote">
+          "A great experience working with a creative
+          and innovative technology team."
+        </p>
+        <h3>Emma Davis</h3>
+        <p>Client</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-title">
+      <h2>Contact Us</h2>
+      <p>Let's discuss your next project</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Get In Touch</h3>
+        <p>📍 Indonesia</p>
+        <p>📧 info@technova.com</p>
+        <p>📞 +62 812 3456 7890</p>
+        <p>💻 www.technova.com</p>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <input type="text" id="name"
+          placeholder="Your Name" required>
+
+        <input type="email" id="email"
+          placeholder="Your Email" required>
+
+        <input type="text" id="subject"
+          placeholder="Subject" required>
+
+        <textarea id="message"
+          placeholder="Your Message" required></textarea>
+
+        <button type="submit" class="btn btn-blue">
+          Send Message
+        </button>
+
+        <p id="formStatus" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <h2>TechNova<span style="color:#20a4f3">.</span></h2>
+    <p>Innovating Today, Building Tomorrow.</p>
+
+    <div class="footer-links">
       <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#portfolio">Portfolio</a>
       <a href="#contact">Contact</a>
     </div>
-  </nav>
-</header>
 
-<section id="home" class="hero">
-  <h1>Technology For Your Future</h1>
-  <p>We provide innovative technology solutions
-  to help your business grow.</p>
-  <a href="#services" class="btn">Our Services</a>
-</section>
-
-<section id="about">
-  <h2>About Us</h2>
-  <p>TechNova is a technology company focused
-  on creating modern digital solutions,
-  websites and software for businesses.</p>
-</section>
-
-<section id="services">
-  <h2>Our Services</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Web Development</h3>
-      <p>Modern and responsive websites.</p>
-    </div>
-    <div class="card">
-      <h3>IT Consulting</h3>
-      <p>Technology solutions for businesses.</p>
-    </div>
-    <div class="card">
-      <h3>UI/UX Design</h3>
-      <p>Beautiful and user-friendly designs.</p>
-    </div>
+    <p>© 2026 TechNova. All Rights Reserved.</p>
   </div>
-</section>
-
-<section id="portfolio">
-  <h2>Our Portfolio</h2>
-  <p>Explore our digital projects and solutions.</p>
-</section>
-
-<section id="contact">
-  <h2>Contact Us</h2>
-  <form id="contactForm">
-    <input id="name" placeholder="Your Name" required>
-    <input id="email" type="email"
-      placeholder="Your Email" required>
-    <textarea id="message"
-      placeholder="Your Message" required></textarea>
-    <button type="submit">Send Message</button>
-  </form>
-  <p id="status"></p>
-</section>
-
-<footer>
-  <p>© 2026 TechNova. All Rights Reserved.</p>
 </footer>
 
-<script src="script.js"></script>
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+  });
+});
+
+// Contact form - Supabase integration
+const SUPABASE_URL = "YOUR_SUPABASE_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+document.getElementById("contactForm")
+.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const status = document.getElementById("formStatus");
+  const button = this.querySelector("button");
+
+  if (SUPABASE_URL.startsWith("YOUR_") ||
+      SUPABASE_KEY.startsWith("YOUR_")) {
+    status.textContent =
+      "Supabase belum dihubungkan. Isi konfigurasi terlebih dahulu.";
+    return;
+  }
+
+  const data = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    subject: document.getElementById("subject").value,
+    message: document.getElementById("message").value
+  };
+
+  button.disabled = true;
+  button.textContent = "Sending...";
+  status.textContent = "";
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/contacts",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY,
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify(data)
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to send message");
+    }
+
+    status.textContent = "Message sent successfully!";
+    this.reset();
+
+  } catch (error) {
+    status.textContent =
+      "Message failed. Please try again.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Send Message";
+  }
+});
+</script>
+
 </body>
 </html>
+
